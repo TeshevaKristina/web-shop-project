@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Старый Дуб — интернет-магазин мебели из массива</title>
+  <meta name="description" content="Учебный проект: интернет-магазин винтажной мебели «Старый Дуб». Каталог с фильтрами, корзина и оформление заказа. Автор — Тешева Кристина, БПИ-24-РП-1.">
+  <meta name="theme-color" content="#F3EAD7">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Старый Дуб — мебель с историей">
+  <meta property="og:description" content="Каталог мебели из массива, корзина и оформление заказа. Учебный проект.">
+  <meta property="og:locale" content="ru_RU">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Lora:wght@600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.min.css">
+  <script src="js/script.min.js" defer></script>
+</head>
+<body>
+
+  <header class="header" id="top">
+    <div class="container header__inner">
+      <a class="logo" href="#top">Старый Дуб</a>
+      <nav class="nav" aria-label="Основное меню">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="#catalog">Каталог</a></li>
+          <li><a class="nav__link" href="#cart">Корзина</a></li>
+          <li><a class="nav__link" href="#table">Таблица</a></li>
+          <li><a class="nav__link" href="#about">Об авторе</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--secondary" href="#cart">Корзина (<span id="cart-count">0</span>)</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ГЛАВНЫЙ ЭКРАН -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <p class="eyebrow">Мебель из массива</p>
+          <h1 class="hero__title" id="hero-title">Мебель с историей для вашего дома</h1>
+          <p class="hero__lead">Диваны, кровати и столы из натурального дерева в винтажном стиле. Выбирайте в каталоге и оформляйте заказ онлайн.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#catalog">Смотреть каталог</a>
+            <button class="btn btn--secondary" type="button" data-open-order>Оформить заказ</button>
+          </div>
+        </div>
+        <img class="hero__img" src="assets/images/photo01.jpg" alt="Гостиная с диваном и деревянной мебелью" width="480" height="380">
+      </div>
+    </section>
+
+    <!-- КАТАЛОГ -->
+    <section class="section" id="catalog" aria-labelledby="catalog-title">
+      <div class="container">
+        <h2 class="section__title" id="catalog-title">Каталог</h2>
+
+        <div class="toolbar">
+          <div class="filters" id="filters" role="group" aria-label="Фильтр по категории">
+            <button class="btn btn--secondary is-active" type="button" data-filter="all" aria-pressed="true">Все</button>
+            <button class="btn btn--secondary" type="button" data-filter="living" aria-pressed="false">Гостиная</button>
+            <button class="btn btn--secondary" type="button" data-filter="bedroom" aria-pressed="false">Спальня</button>
+            <button class="btn btn--secondary" type="button" data-filter="kitchen" aria-pressed="false">Кухня</button>
+            <button class="btn btn--secondary" type="button" data-filter="office" aria-pressed="false">Кабинет</button>
+          </div>
+          <div class="search">
+            <label class="visually-hidden" for="search">Поиск по названию</label>
+            <input class="input" id="search" type="search" placeholder="Поиск по названию" autocomplete="off">
+          </div>
+        </div>
+
+        <ul class="grid" id="catalog-list">
+
+          <li class="card" data-id="sofa" data-name="Диван «Честер»" data-category="living" data-price="54900">
+            <img class="card__img" src="assets/images/photo02.jpg" alt="Диван «Честер» с велюровой обивкой" width="400" height="200" loading="lazy">
+            <div class="card__body">
+              <p class="card__cat">Гостиная</p>
+              <h3 class="card__title">Диван «Честер»</h3>
+              <div class="card__row">
+                <p class="card__price">54&nbsp;900&nbsp;₽</p>
+                <button class="btn btn--primary" type="button" data-add>В корзину</button>
+              </div>
+            </div>
+          </li>
+
+          <li class="card" data-id="coffee-table" data-name="Журнальный столик «Орех»" data-category="living" data-price="12400">
+            <img class="card__img" src="assets/images/photo03.png" alt="Журнальный столик «Орех» из массива ореха" width="400" height="200" loading="lazy">
+            <div class="card__body">
+              <p class="card__cat">Гостиная</p>
+              <h3 class="card__title">Журнальный столик «Орех»</h3>
+              <div class="card__row">
+                <p class="card__price">12&nbsp;400&nbsp;₽</p>
+                <button class="btn btn--primary" type="button" data-add>В корзину</button>
+              </div>
+            </div>
+          </li>
+
+          <li class="card" data-id="armchair" data-name="Кресло «Ретро»" data-category="living" data-price="15200">
+            <img class="card__img" src="assets/images/photo04.png" alt="Кресло «Ретро» с тканевой обивкой" width="400" height="200" loading="lazy">
+            <div class="card__body">
+              <p class="card__cat">Гостиная</p>
+              <h3 class="card__title">Кресло «Ретро»</h3>
+              <div class="card__row">
+                <p class="card__price">15&nbsp;200&nbsp;₽</p>
+                <button class="btn btn--primary" type="button" data-add>В корзину</button>
+              </div>
+            </div>
+          </li>
+
+          <li class="card" data-id="bed" data-name="Кровать «Берёза»" data-category="bedroom" data-price="38700">
+            <img class="card__img" src="assets/images/photo05.png" alt="Кровать «Берёза» из массива берёзы" width="400" height="200" loading="lazy">
+            <div class="card__body">
+              <p class="card__cat">Спальня</p>
+              <h3 class="card__title">Кровать «Берёза»</h3>
+              <div class="card__row">
+                <p class="card__price">38&nbsp;700&nbsp;₽</p>
+                <button class="btn btn--primary" type="button" data-add>В корзину</button>
+              </div>
+            </div>
+          </li>
+
+          <li class="card" data-id="dresser" data-name="Комод «Лофт»" data-category="bedroom" data-price="21900">
+            <img class="card__img" src="assets/images/photo06.jpg" alt="Комод «Лофт» из дуба с металлическими ручками" width="400" height="200" loading="lazy">
+            <div class="card__body">
+              <p class="card__cat">Спальня</p>
+              <h3 class="card__title">Комод «Лофт»</h3>
+              <div class="card__row">
+                <p class="card__price">21&nbsp;900&nbsp;₽</p>
+                <button class="btn btn--primary" type="button" data-add>В корзину</button>
+              </div>
+            </div>
+          </li>
+
+          <li class="card" data-id="dining-table" data-name="Обеденный стол «Дуб»" data-category="kitchen" data-price="29500">
+            <!-- ФОТО: замените src на путь к фото стола, например assets/images/dining-table.webp -->
+            <img class="card__img" src="assets/images/photo07.jpg" alt="Обеденный стол «Дуб» из массива дуба" width="400" height="200" loading="lazy">
+            <div class="card__body">
+              <p class="card__cat">Кухня</p>
+              <h3 class="card__title">Обеденный стол «Дуб»</h3>
+              <div class="card__row">
+                <p class="card__price">29&nbsp;500&nbsp;₽</p>
+                <button class="btn btn--primary" type="button" data-add>В корзину</button>
+              </div>
+            </div>
+          </li>
+
+          <li class="card" data-id="chair" data-name="Стул «Венский»" data-category="kitchen" data-price="4900">
+            <img class="card__img" src="assets/images/photo08.jpg" alt="Стул «Венский» из бука с гнутой спинкой" width="400" height="200" loading="lazy">
+            <div class="card__body">
+              <p class="card__cat">Кухня</p>
+              <h3 class="card__title">Стул «Венский»</h3>
+              <div class="card__row">
+                <p class="card__price">4&nbsp;900&nbsp;₽</p>
+                <button class="btn btn--primary" type="button" data-add>В корзину</button>
+              </div>
+            </div>
+          </li>
+
+          <li class="card" data-id="desk" data-name="Письменный стол «Классик»" data-category="office" data-price="17800">
+            <img class="card__img" src="assets/images/photo09.jpeg" alt="Письменный стол «Классик» из дуба со шпоном" width="400" height="200" loading="lazy">
+            <div class="card__body">
+              <p class="card__cat">Кабинет</p>
+              <h3 class="card__title">Письменный стол «Классик»</h3>
+              <div class="card__row">
+                <p class="card__price">17&nbsp;800&nbsp;₽</p>
+                <button class="btn btn--primary" type="button" data-add>В корзину</button>
+              </div>
+            </div>
+          </li>
+
+        </ul>
+        <p class="empty is-hidden" id="catalog-empty">Ничего не найдено. Измените фильтр или запрос.</p>
+      </div>
+    </section>
+
+    <!-- КОРЗИНА -->
+    <section class="section" id="cart" aria-labelledby="cart-title">
+      <div class="container">
+        <h2 class="section__title" id="cart-title">Корзина</h2>
+        <div class="cart">
+          <div class="cart__box">
+            <p class="empty" id="cart-empty">Корзина пуста. Добавьте товары из каталога.</p>
+            <ul class="cart__list" id="cart-list"></ul>
+          </div>
+          <aside class="summary" aria-label="Итоги заказа">
+            <h3 class="summary__title">Итого</h3>
+            <p class="summary__row"><span>Товаров</span> <span id="summary-count">0</span></p>
+            <p class="summary__total" id="summary-total">0&nbsp;₽</p>
+            <button class="btn btn--primary" type="button" id="checkout" data-open-order disabled>Оформить заказ</button>
+            <button class="btn btn--secondary" type="button" id="clear-cart" disabled>Очистить корзину</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ТАБЛИЦА -->
+    <section class="section" id="table" aria-labelledby="table-title">
+      <div class="container">
+        <h2 class="section__title" id="table-title">Таблица моделей</h2>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr class="table__title">
+                <th colspan="6">Наличие, материалы и цены</th>
+              </tr>
+              <tr>
+                <th scope="col">№</th>
+                <th scope="col">Категория</th>
+                <th scope="col">Товар</th>
+                <th scope="col" class="col-material">Материал</th>
+                <th scope="col">Цена</th>
+                <th scope="col">В каталоге</th>
+              </tr>
+            </thead>
+            <tbody id="table-body">
+              <tr data-id="sofa" data-price="54900" tabindex="0">
+                <td>1</td>
+                <td class="cell-cat" rowspan="3">Гостиная</td>
+                <td>Диван «Честер»</td>
+                <td class="col-material">Массив дуба, велюр</td>
+                <td class="nowrap">54&nbsp;900&nbsp;₽</td>
+                <td><button class="pill" type="button" data-toggle>Показан</button></td>
+              </tr>
+              <tr data-id="coffee-table" data-price="12400" tabindex="0">
+                <td>2</td>
+                <td>Журнальный столик «Орех»</td>
+                <td class="col-material">Массив ореха</td>
+                <td class="nowrap">12&nbsp;400&nbsp;₽</td>
+                <td><button class="pill" type="button" data-toggle>Показан</button></td>
+              </tr>
+              <tr data-id="armchair" data-price="15200" tabindex="0">
+                <td>3</td>
+                <td>Кресло «Ретро»</td>
+                <td class="col-material">Берёза, ткань</td>
+                <td class="nowrap">15&nbsp;200&nbsp;₽</td>
+                <td><button class="pill" type="button" data-toggle>Показан</button></td>
+              </tr>
+              <tr data-id="bed" data-price="38700" tabindex="0">
+                <td>4</td>
+                <td class="cell-cat" rowspan="2">Спальня</td>
+                <td>Кровать «Берёза»</td>
+                <td class="col-material">Массив берёзы</td>
+                <td class="nowrap">38&nbsp;700&nbsp;₽</td>
+                <td><button class="pill" type="button" data-toggle>Показан</button></td>
+              </tr>
+              <tr data-id="dresser" data-price="21900" tabindex="0">
+                <td>5</td>
+                <td>Комод «Лофт»</td>
+                <td class="col-material">Дуб, металл</td>
+                <td class="nowrap">21&nbsp;900&nbsp;₽</td>
+                <td><button class="pill" type="button" data-toggle>Показан</button></td>
+              </tr>
+              <tr data-id="dining-table" data-price="29500" tabindex="0">
+                <td>6</td>
+                <td class="cell-cat" rowspan="2">Кухня</td>
+                <td>Обеденный стол «Дуб»</td>
+                <td class="col-material">Массив дуба</td>
+                <td class="nowrap">29&nbsp;500&nbsp;₽</td>
+                <td><button class="pill" type="button" data-toggle>Показан</button></td>
+              </tr>
+              <tr data-id="chair" data-price="4900" tabindex="0">
+                <td>7</td>
+                <td>Стул «Венский»</td>
+                <td class="col-material">Бук</td>
+                <td class="nowrap">4&nbsp;900&nbsp;₽</td>
+                <td><button class="pill" type="button" data-toggle>Показан</button></td>
+              </tr>
+              <tr data-id="desk" data-price="17800" tabindex="0">
+                <td>8</td>
+                <td class="cell-cat">Кабинет</td>
+                <td>Письменный стол «Классик»</td>
+                <td class="col-material">Дуб, шпон</td>
+                <td class="nowrap">17&nbsp;800&nbsp;₽</td>
+                <td><button class="pill" type="button" data-toggle>Показан</button></td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="4">Сумма цен видимых товаров</td>
+                <td colspan="2" id="table-sum">195&nbsp;300&nbsp;₽</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+        <p class="hint">Нажмите на строку, чтобы выделить её. Кнопка «Показан / Скрыт» убирает товар из каталога.</p>
+      </div>
+    </section>
+
+    <!-- ОБ АВТОРЕ -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <h2 class="section__title" id="about-title">Об авторе</h2>
+        <div class="about">
+          <img class="about__img" src="assets/images/photo10.jpeg" alt="Портрет автора проекта — Кристина Тешева" width="160" height="160" loading="lazy">
+          <dl class="about__list">
+            <div class="about__item">
+              <dt>ФИО</dt>
+              <dd>Тешева Кристина Алексеевна</dd>
+            </div>
+            <div class="about__item">
+              <dt>Группа</dt>
+              <dd>БПИ-24-РП-1</dd>
+            </div>
+            <div class="about__item">
+              <dt>Номер в списке</dt>
+              <!-- Надо будет уточнить -->
+              <dd>—</dd>
+            </div>
+            <div class="about__item">
+              <dt>Город</dt>
+              <dd>Москва</dd>
+            </div>
+            <div class="about__item">
+              <dt>Увлечения</dt>
+              <dd>Чтение манги, видеоигры</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>Старый Дуб — учебный проект, 2026</p>
+      <p>Тешева Кристина Алексеевна · БПИ-24-РП-1 · Москва</p>
+    </div>
+  </footer>
+
+  <!-- ОКНО «ОФОРМЛЕНИЕ ЗАКАЗА» -->
+  <div class="modal is-hidden" id="order-modal" role="dialog" aria-modal="true" aria-labelledby="order-title">
+    <div class="modal__dialog">
+      <div class="modal__head">
+        <h2 class="modal__title" id="order-title">Оформление заказа</h2>
+        <button class="icon-btn" type="button" id="modal-close" aria-label="Закрыть окно">✕</button>
+      </div>
+
+      <p class="order-sum">
+        <span>Ваш заказ: <span id="order-count">0 товаров</span></span>
+        <strong id="order-total">0&nbsp;₽</strong>
+      </p>
+
+      <form class="form" id="order-form" novalidate>
+        <div class="form__cols">
+          <div class="form__col">
+            <div class="field">
+              <label class="field__label" for="f-name">Имя</label>
+              <input class="input" id="f-name" name="name" data-field="name" type="text" placeholder="Ваше имя" required minlength="2" autocomplete="name" aria-describedby="err-name">
+              <p class="field__error is-hidden" id="err-name"></p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="f-email">Email</label>
+              <input class="input" id="f-email" name="email" data-field="email" type="email" placeholder="name@example.com" required autocomplete="email" aria-describedby="err-email">
+              <p class="field__error is-hidden" id="err-email"></p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="f-floor">Этаж доставки (1–30)</label>
+              <input class="input" id="f-floor" name="floor" data-field="floor" type="number" placeholder="Например, 5" required min="1" max="30" step="1" aria-describedby="err-floor">
+              <p class="field__error is-hidden" id="err-floor"></p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="f-city">Город</label>
+              <select class="input" id="f-city" name="city" data-field="city" required aria-describedby="err-city">
+                <option value="">Выберите город</option>
+                <option value="Москва" selected>Москва</option>
+                <option value="Санкт-Петербург">Санкт-Петербург</option>
+                <option value="Казань">Казань</option>
+                <option value="Екатеринбург">Екатеринбург</option>
+                <option value="Другой">Другой город</option>
+              </select>
+              <p class="field__error is-hidden" id="err-city"></p>
+            </div>
+          </div>
+
+          <div class="form__col">
+            <fieldset class="field fieldset">
+              <legend class="field__label">Способ получения</legend>
+              <div class="radios">
+                <label class="check"><input type="radio" name="delivery" value="delivery" checked> Доставка</label>
+                <label class="check"><input type="radio" name="delivery" value="pickup"> Самовывоз</label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label class="field__label" for="f-comment">Комментарий</label>
+              <textarea class="input textarea" id="f-comment" name="comment" rows="4" maxlength="300" placeholder="Пожелания к доставке"></textarea>
+            </div>
+            <div class="field">
+              <label class="check"><input type="checkbox" id="f-agree" name="agree" data-field="agree" required aria-describedby="err-agree"> Согласен на обработку данных</label>
+              <p class="field__error is-hidden" id="err-agree"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="form__actions">
+          <button class="btn btn--primary" type="submit" id="submit-btn" disabled>Отправить заказ</button>
+          <button class="btn btn--secondary" type="button" id="cancel-btn">Отмена</button>
+          <p class="hint">Кнопка станет доступна, когда все поля заполнены верно</p>
+        </div>
+        <p class="form__status is-hidden" id="form-status" role="status"></p>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

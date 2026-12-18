@@ -1,0 +1,9 @@
+# зависимости и служебные файлы
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+
+# редакторы
+.vscode/
+.idea/
