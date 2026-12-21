@@ -35,18 +35,4 @@ README.md
 ```
 
 
-## Если меняете CSS или JS
 
-Правьте `css/style.css` и `js/script.js`, затем заново минифицируйте (нужен Node.js):
-
-```bash
-npx csso-cli css/style.css --output css/style.min.css
-npx terser js/script.js --compress --mangle --output js/script.min.js
-```
-
-## Проверки
-
-- W3C Validator (HTML и CSS): 0 ошибок.
-- DevTools Console: 0 ошибок.
-- Lighthouse: Performance ≥ 80.
-- Адаптив: мобильный (до 767 px), планшет (от 768 px), десктоп (от 1100 px).
